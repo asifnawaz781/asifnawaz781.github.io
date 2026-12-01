@@ -66,7 +66,7 @@
 const play = id => `https://play.google.com/store/apps/details?id=${id}`;
 // ponytail: game list lives here; add a game = add one object + an img/<slug>/ folder
 const games = [
-  { slug:"nova-siege", name:"Nova Siege", shots:11, genre:"Tower Defense", video:"nova-siege.mp4",
+  { slug:"nova-siege", name:"Nova Siege", shots:11, genre:"Tower Defense", engine:"Unreal Engine", video:"nova-siege.mp4",
     desc:"A mobile tower defense game where everything is a card — 72 towers, rarities and grades, hundreds of units and homing projectiles, running at 60 FPS on mobile." },
   { slug:"rotate-loops", name:"Rotate Loops", pkg:"com.qas.gf.rotate.loops.game", shots:8, dl:"5K+", genre:"Puzzle",
     desc:"Rotate rings, align gaps, untangle loops and solve relaxing puzzles." },
@@ -94,7 +94,7 @@ document.getElementById("games").innerHTML = games.map(g => `
       <div class="meta">
         <h2>${g.name}</h2>
         <p>${g.desc}</p>
-        <div class="tags"><span class="tag">${g.genre}</span><span class="tag">Unity</span>${g.dl ? `<span class="tag">${g.dl} downloads</span>` : ""}</div>
+        <div class="tags"><span class="tag">${g.genre}</span><span class="tag">${g.engine || "Unity"}</span>${g.dl ? `<span class="tag">${g.dl} downloads</span>` : ""}</div>
       </div>
       ${g.pkg ? `<a class="btn" href="${play(g.pkg)}" target="_blank" rel="noopener">▶ Google Play</a>` : ""}
     </div>
