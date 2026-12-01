@@ -53,13 +53,13 @@
       <div><b>8</b><span>Live on Google Play</span></div>
       <div><b>1.1M+</b><span>Total downloads</span></div>
     </div>
-    <p style="margin:32px 0 0"><a class="btn" href="mailto:fasihzawar7@gmail.com">✉ Contact me</a></p>
+    <p style="margin:32px 0 0"><a class="btn" href="mailto:asifnawaz781@gmail.com">✉ Contact me</a></p>
   </div>
 </header>
 <nav><div class="wrap" id="nav"></div></nav>
 <main class="wrap" id="games"></main>
 <footer>
-  <a href="mailto:fasihzawar7@gmail.com">fasihzawar7@gmail.com</a> · <a id="gh" href="https://github.com/fasihzawar">github.com/fasihzawar</a>
+  <a href="mailto:asifnawaz781@gmail.com">asifnawaz781@gmail.com</a> · <a href="https://github.com/asifnawaz781">github.com/asifnawaz781</a>
 </footer>
 <dialog id="lb" onclick="this.close()"><img alt=""></dialog>
 <script>
@@ -102,11 +102,6 @@ document.getElementById("games").innerHTML = games.map(g => `
     <div class="strip">${Array.from({length:g.shots}, (_, i) =>
       `<img src="img/${g.slug}/${pad(i + 1)}.jpg" alt="${g.name} screenshot ${i + 1}" loading="lazy">`).join("")}</div>
   </section>`).join("");
-// ponytail: same files serve both <user>.github.io sites; link the account hosting this copy
-if (location.hostname.endsWith(".github.io")) {
-  const gh = document.getElementById("gh"), u = location.hostname.split(".")[0];
-  gh.href = `https://github.com/${u}`; gh.textContent = `github.com/${u}`;
-}
 const lb = document.getElementById("lb");
 document.addEventListener("click", e => {
   if (e.target.matches(".strip img")) { lb.querySelector("img").src = e.target.src; lb.showModal(); }
